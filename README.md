@@ -36,4 +36,16 @@ Sumber diagram Mermaid tersedia di [docs/erd.mmd](docs/erd.mmd). Ekspor PNG dari
 npx --yes @mermaid-js/mermaid-cli -i docs/erd.mmd -o docs/erd.png
 ```
 
+## REST API
+
+API versi pertama tersedia di prefix `/api/v1`:
+
+- `GET /api/v1/vehicles?q=Toyota&per_page=10`
+- `GET /api/v1/vehicles/availability?starts_on=2026-12-20&ends_on=2026-12-22`
+- `GET /api/v1/vehicles/estimate?vehicle_id=1&starts_on=2026-12-20&ends_on=2026-12-22`
+- `GET /api/v1/vehicles/{id}`
+- CRUD kendaraan memerlukan token Sanctum dan role admin.
+
+Buat token melalui `POST /api/v1/tokens` dengan `email`, `password`, dan `device_name`; kirim token berikutnya sebagai `Authorization: Bearer ...`. Cabut token saat ini melalui `DELETE /api/v1/tokens/current`.
+
 Jalankan pengujian dengan `php artisan test`.
