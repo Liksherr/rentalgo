@@ -35,7 +35,7 @@ class AuthenticationTest extends TestCase
         ])->assertRedirect(route('dashboard'));
         $this->assertAuthenticatedAs($user);
 
-        $this->post(route('logout'))->assertRedirect(route('login'));
+        $this->post(route('logout'))->assertRedirect(route('vehicles.index'));
         $this->assertGuest();
     }
 }

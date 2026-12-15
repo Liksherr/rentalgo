@@ -8,6 +8,7 @@ use App\Models\Rental;
 use App\Models\Vehicle;
 use App\Models\VehicleCategory;
 use App\Models\VehicleReturn;
+use App\Services\RentalBookingService;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
 
@@ -69,6 +70,11 @@ class DatabaseSeeder extends Seeder
             ['rental_id' => $completed->id],
             ['inspected_by' => $staff->id, 'returned_at' => now()->subDays(4), 'condition' => 'good', 'late_fee' => 0, 'damage_fee' => 0, 'notes' => 'Kendaraan kembali dalam kondisi baik.'],
         );
+
+        $bookingService = app(RentalBookingService::class);
+        foreach ($vehicles as $vehicle) {
+            $bookingService->syncVehicleStatus($vehicle->fresh());
+        }
     }
 
     private function makeRental(User $user, Vehicle $vehicle, string $code, $startsOn, $endsOn, string $status): Rental

@@ -12,8 +12,14 @@
         <nav class="container nav">
             <a class="brand" href="{{ route('vehicles.index') }}">Rental<span>Go</span></a>
             <div class="nav-links">
+                <a href="{{ route('vehicles.index') }}">Kendaraan</a>
                 @auth
                     <a href="{{ route('dashboard') }}">Dashboard</a>
+                    <a href="{{ route('rentals.index') }}">Rental</a>
+                    @if (auth()->user()->hasRole('admin'))
+                        <a href="{{ route('vehicles.create') }}">Tambah kendaraan</a>
+                        <a href="{{ route('categories.index') }}">Kategori</a>
+                    @endif
                     <span class="role-pill">{{ ucfirst(auth()->user()->role) }}</span>
                     <form method="POST" action="{{ route('logout') }}">
                         @csrf
@@ -30,5 +36,8 @@
         @include('partials.alerts')
         @yield('content')
     </main>
+    <footer class="footer">
+        <div class="container">RentalGo · Rental kendaraan yang mudah dan aman.</div>
+    </footer>
 </body>
 </html>
