@@ -1,0 +1,80 @@
+erDiagram
+    USERS {
+        bigint id PK
+        string name
+        string email UK
+        string role
+    }
+
+    VEHICLE_CATEGORIES {
+        bigint id PK
+        string name UK
+        string slug UK
+        text description
+    }
+
+    VEHICLES {
+        bigint id PK
+        bigint vehicle_category_id FK
+        string plate_number UK
+        string brand
+        string model
+        decimal daily_rate
+        string status
+        string photo_path
+    }
+
+    RENTALS {
+        bigint id PK
+        string booking_code UK
+        bigint user_id FK
+        bigint vehicle_id FK
+        date starts_on
+        date ends_on
+        smallint rental_days
+        decimal daily_rate
+        decimal total_amount
+        string status
+        string identity_document_path
+        string license_document_path
+    }
+
+    PAYMENTS {
+        bigint id PK
+        bigint rental_id FK
+        bigint verified_by FK
+        string method
+        decimal amount
+        string status
+        string proof_path
+        datetime paid_at
+        datetime verified_at
+    }
+
+    VEHICLE_RETURNS {
+        bigint id PK
+        bigint rental_id FK
+        bigint inspected_by FK
+        datetime returned_at
+        string condition
+        decimal late_fee
+        decimal damage_fee
+        text notes
+    }
+
+    PERSONAL_ACCESS_TOKENS {
+        bigint id PK
+        bigint tokenable_id
+        string token UK
+        string name
+        datetime expires_at
+    }
+
+    VEHICLE_CATEGORIES ||--o{ VEHICLES : groups
+    VEHICLES ||--o{ RENTALS : booked_for
+    USERS ||--o{ RENTALS : places
+    RENTALS ||--o{ PAYMENTS : has
+    USERS o|--o{ PAYMENTS : verifies
+    RENTALS ||--o| VEHICLE_RETURNS : returned_as
+    USERS o|--o{ VEHICLE_RETURNS : inspects
+    USERS ||--o{ PERSONAL_ACCESS_TOKENS : owns
