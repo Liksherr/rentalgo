@@ -45,9 +45,19 @@
                     </select>
                 </label>
             </div>
-            <label>Foto kendaraan
-                <input name="photo" type="file" accept="image/*">
-            </label>
+            <div class="vehicle-photo-field">
+                <label for="vehicle-photo">Foto kendaraan (opsional, maksimal 5 MB)</label>
+                <input id="vehicle-photo" name="photo" type="file" accept="image/*" data-vehicle-photo-input>
+                <p class="muted">Pilih foto mobil atau motor. Pratinjau akan muncul sebelum disimpan.</p>
+                <div class="vehicle-photo-preview">
+                    @if ($vehicle->photo_path)
+                        <img src="{{ asset('storage/'.$vehicle->photo_path) }}" alt="Foto {{ $vehicle->brand }} {{ $vehicle->model }}" data-vehicle-photo-preview>
+                    @else
+                        <img src="" alt="Pratinjau foto kendaraan" data-vehicle-photo-preview hidden>
+                        <span class="muted" data-vehicle-photo-placeholder>Belum ada foto dipilih.</span>
+                    @endif
+                </div>
+            </div>
             <label>Deskripsi
                 <textarea name="description" rows="4">{{ old('description', $vehicle->description) }}</textarea>
             </label>

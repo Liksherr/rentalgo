@@ -85,6 +85,12 @@ input:focus, select:focus, textarea:focus { outline: 2px solid #a6ddc2; border-c
 .form-wrap h1, .auth-wrap h1 { margin-top: 10px; }
 .form-card { display: grid; gap: 18px; }
 .form-card label, .payment-form label { display: grid; gap: 7px; color: #42534d; font-size: .9rem; font-weight: 700; }
+.vehicle-photo-field { display: grid; gap: 8px; }
+.vehicle-photo-field label { color: #42534d; font-size: .9rem; font-weight: 700; }
+.vehicle-photo-field p { margin: 0; font-size: .85rem; }
+.vehicle-photo-preview { min-height: 120px; display: grid; place-items: center; overflow: hidden; color: #73817c; background: #f7f9f8; border: 1px dashed #cbd9d1; border-radius: 10px; }
+.vehicle-photo-preview img { width: 100%; max-height: 300px; object-fit: contain; }
+.vehicle-photo-preview img[hidden] { display: none; }
 .form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
 .auth-wrap { width: min(460px, 100%); margin: 25px auto; }
 .auth-wrap .form-card { gap: 16px; }

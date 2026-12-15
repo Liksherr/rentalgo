@@ -7,6 +7,8 @@ use App\Models\Vehicle;
 use App\Models\VehicleCategory;
 use App\Services\RentalBookingService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 
 class RentalBookingTest extends TestCase
@@ -96,6 +98,39 @@ class RentalBookingTest extends TestCase
         $this->actingAs($staff)->patch(route('vehicles.status', $vehicle), ['status' => 'maintenance'])
             ->assertSessionHasNoErrors();
         $this->assertSame('maintenance', $vehicle->fresh()->status);
+    }
+
+    public function test_admin_can_upload_vehicle_photo_and_catalog_displays_it(): void
+    {
+        Storage::fake('public');
+
+        $category = VehicleCategory::factory()->create();
+        $admin = User::factory()->create(['role' => 'admin']);
+
+        $this->actingAs($admin)
+            ->post(route('vehicles.store'), [
+                'vehicle_category_id' => $category->id,
+                'plate_number' => 'B 5678 WEB',
+                'brand' => 'Toyota',
+                'model' => 'Avanza',
+                'year' => 2024,
+                'seats' => 7,
+                'daily_rate' => 450000,
+                'status' => 'available',
+                'photo' => UploadedFile::fake()->image('avanza.jpg'),
+            ])
+            ->assertSessionHasNoErrors();
+
+        $vehicle = Vehicle::where('plate_number', 'B 5678 WEB')->firstOrFail();
+        $this->assertNotNull($vehicle->photo_path);
+        Storage::disk('public')->assertExists($vehicle->photo_path);
+
+        $photoUrl = asset('storage/'.$vehicle->photo_path);
+        $this->get(route('vehicles.index'))->assertOk()->assertSee($photoUrl, false);
+        $this->actingAs($admin)
+            ->get(route('vehicles.edit', $vehicle))
+            ->assertOk()
+            ->assertSee($photoUrl, false);
     }
 
     public function test_staff_return_inspection_calculates_late_fee_and_releases_vehicle(): void
